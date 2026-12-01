@@ -49,6 +49,12 @@ or disclosed reference.
 ## Conventions
 
 - Decide the invocation model (user-invoked / model-invoked) per new skill.
+  Record it in two places that must stay aligned:
+  - `SKILL.md` frontmatter: `disable-model-invocation: true` only for
+    user-invoked skills; omit it for model-invoked.
+  - `agents/openai.yaml`: `policy.allow_implicit_invocation` is `false` for
+    user-invoked, `true` for model-invoked. Harness reads this file, not the
+    agent. Do not add `interface` or `dependencies` unless the skill needs them.
 - No private / customer data in examples (fake SHAs, scopes, tickets).
 - Keep `SKILL.md` lean; disclose long reference into sibling `.md` files
   with clear context pointers.
