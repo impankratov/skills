@@ -22,6 +22,12 @@ Twenty comments on an MR bury the open questions. One thread at a time: proposal
 
 Install: `npx skills add impankratov/skills -g -s fix-review-threads`
 
+#### [redo-pr-commits](skills/redo-pr-commits/SKILL.md)
+
+Too many commits on a PR confuse the reviewer — especially when the same code changed multiple times across the series, or follow-up commits undo earlier ones. This rewrites the branch's commits into a review-ready shape: each follow-up lands inside the commit that introduced the code — a fixup-squash when the mapping is clean, a reset-soft rebuild when commits span multiple origins. A backup ref and a byte-identical tree check guarantee nothing is lost, the project's ship gate runs afterwards, and pushing is offered but never done silently.
+
+Install: `npx skills add impankratov/skills -g -s redo-pr-commits`
+
 #### [review-gates](skills/review-gates/SKILL.md)
 
 Reviewers keep repeating the same notes. Mine the next N merged MR/PR threads, propose linter/formatter/type-check rules or docs, stay in chat until you say implement. A cursor under `.review-gates/` remembers how far you got, so the next run takes the newer batch.
