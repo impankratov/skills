@@ -66,9 +66,17 @@ them briefly and ask which one — not a generic “start?” prompt.
 
 ### 1 — List and group unresolved threads
 
-Use the forge CLI. Build the work list from **unresolved** review discussions
-only — on GitHub, GraphQL `reviewThreads` with `isResolved: false`; resolved
-threads are out of scope.
+Run [scripts/list-threads.sh](scripts/list-threads.sh) (GitLab or GitHub;
+optional arg = MR/PR iid/number or URL, no arg = current branch's MR/PR —
+already resolved in [Step 0](#0--target-mrpr-start-immediately)). It emits
+each **unresolved** discussion: id, `url`, `file:line` / `file:start-end`
+pointer (range already resolved per [Anchor](#anchor)), `author`, `last`
+(marked `(me)` when you answered last — that thread waits on the reviewer),
+`stale-position` (thread diff base ≠ local HEAD: re-check line numbers in
+the current file), and first/last note bodies. On GitHub it also emits
+`comment-id` — the parent review-comment id the
+[GitHub reply endpoint](#github-gh) needs. Resolved threads are out of scope
+either way.
 
 Group each unresolved thread:
 
@@ -140,7 +148,8 @@ forge range with its own `(L<n>)`:
 ```
 
 **Resolve the range from thread metadata**, not from whichever lone integer
-the API returns:
+the API returns (list-threads.sh applies these rules; by hand only on a raw
+dump):
 
 - **GitHub** — multi-line: `start_line` (first) and `line` (last) in the
   review-comment payload; UI shows “Comment on lines +X to +Y”. Single-line:
