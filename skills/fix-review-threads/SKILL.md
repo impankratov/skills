@@ -78,6 +78,13 @@ the current file), and first/last note bodies. On GitHub it also emits
 [GitHub reply endpoint](#github-gh) needs. Resolved threads are out of scope
 either way.
 
+**Images are primary evidence.** When any note in a thread contains an image
+reference (markdown `![…](…)`, HTML `<img>`, GitLab `/uploads/…`, GitHub
+attachment URL), download and inspect **every** image with `ReadMediaFile`
+before grouping that thread — forge commands in
+[review-images.md](review-images.md). Screenshots and diagrams often name the
+exact files, controls, or lines the reviewer means.
+
 Group each unresolved thread:
 
 - **Q/A** — answerable from the thread + a quick codebase look; no code
@@ -85,21 +92,25 @@ Group each unresolved thread:
 - **Fix** — needs (or probably needs) a code change.
 - **Hard / unrelated** — park it; do not block the loop.
 
-**Completion**: every unresolved thread is assigned to Q/A, Fix, or Hard.
+**Completion**: every unresolved thread is assigned to Q/A, Fix, or Hard; every
+embedded image viewed.
 
 ### 2 — Work each Q/A and Fix thread (repeat)
 
 Repeat for **every** Q/A and Fix thread from Step 1, **Q/A group first**.
 Follow [Advance](#advance) and [Dry-run vs send](#dry-run-vs-send).
 
-1. Read that thread only, plus the minimal files/lines it cites.
+1. Read that thread only, plus the minimal files/lines it cites. Inspect any
+   images not yet viewed ([review-images.md](review-images.md)).
 2. Present the thread, in this exact order:
    1. **Direct markdown link** — `[<thread-id>](<thread-url>)`.
    2. **File with line** — `path:line` for a single-line thread, or
       `path:start-end` when the forge reports a range (see [Anchor](#anchor)).
    3. **Code block** — cited lines plus minimal surrounding context; mark
       every pinned line per [Anchor](#anchor) (chat-only markers, not commits).
-   4. **Reviewer comment** — verbatim.
+   4. **Reviewer comment** — verbatim, followed by a one-line **Image context**
+      note for each attached image (what it shows and which files or lines it
+      points at).
    5. **Proposed fix (chat-only)** — Fix threads: minimal before/after text.
    6. **Draft reply** — [Reply format](#reply-format).
 3. Apply [Advance](#advance).
